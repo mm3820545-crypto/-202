@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حلاقة محمد العالمي</title>
+<style>
+body{
+margin:0;
+font-family:Arial;
+background: linear-gradient(-45deg, #1e1e2f, #111c44, #1a1a2e, #0f0f1f);
+background-size: 400% 400%;
+animation: gradientBG 15s ease infinite;
+color:white;
+direction:rtl;
+scroll-behavior:smooth;
+}
+
+/* انيميشن للخلفية */
+@keyframes gradientBG{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+header{
+position:relative;
+height:100vh;
+overflow:hidden;
+}
+
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+opacity:0;
+transition:opacity 1.5s ease-in-out, transform 1.5s ease-in-out;
+transform: scale(1.05);
+}
+
+.slide img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.active{
+opacity:1;
+transform: scale(1);
+}
+
+.overlay{
+position:absolute;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.4);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+padding:20px;
+}
+
+.overlay h1{
+font-size:50px;
+margin:0;
+}
+
+.overlay p{
+font-size:22px;
+margin:10px 0;
+}
+
+.btn{
+background:gold;
+color:black;
+padding:18px 35px;
+border-radius:10px;
+text-decoration:none;
+font-size:20px;
+font-weight:bold;
+margin-top:20px;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#e6b800;
+}
+
+section{
+padding:60px 20px;
+text-align:center;
+opacity:0;
+transform:translateY(50px);
+transition:all 1s ease-in-out;
+}
+
+section.visible{
+opacity:1;
+transform:translateY(0);
+}
+
+.services{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:25px;
+margin-top:30px;
+}
+
+.box{
+background:#222;
+padding:25px;
+width:220px;
+border-radius:15px;
+font-size:18px;
+transition:0.3s;
+}
+
+.box:hover{
+background:#333;
+transform:scale(1.05);
+}
+
+.gallery{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;
+margin-top:30px;
+}
+
+.gallery img{
+width:300px;
+height:200px;
+object-fit:cover;
+border-radius:10px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+/* قسم التعليقات */
+#reviews{
+padding:60px 20px;
+text-align:center;
+background: rgba(0,0,0,0.2);
+border-radius:15px;
+margin:30px 10px;
+}
+
+.review-form{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:10px;
+margin-bottom:30px;
+}
+
+.review-form input, .review-form textarea{
+width:300px;
+padding:10px;
+border-radius:10px;
+border:none;
+font-size:16px;
+}
+
+.review-form textarea{
+height:100px;
+resize:none;
+}
+
+#commentsList{
+display:flex;
+flex-direction:column;
+gap:15px;
+align-items:center;
+}
+
+.comment-box{
+background:#222;
+padding:15px;
+width:80%;
+border-radius:10px;
+text-align:right;
+}
+
+.whatsapp, .btn-online{
+position:fixed;
+bottom:20px;
+background:#25D366;
+color:white;
+padding:15px;
+border-radius:50px;
+text-decoration:none;
+font-size:18px;
+margin-left:10px;
+}
+
+.btn-online{
+background:#e6b800;
+color:black;
+left:100px;
+}
+
+footer{
+background:black;
+padding:25px;
+text-align:center;
+font-size:18px;
+}
+
+.lightbox{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.9);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:1000;
+}
+
+.lightbox img{
+max-width:90%;
+max-height:90%;
+border-radius:10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="slide active"><img src="images/salon1.jpg"></div>
+<div class="slide"><img src="images/salon2.jpg"></div>
+<div class="slide"><img src="images/salon3.jpg"></div>
+<div class="slide"><img src="images/salon4.jpg"></div>
+
+<div class="overlay">
+<h1>حلاقة محمد العالمي</h1>
+<p>📍 شبرا مصر | 📞 01155735674</p>
+<a class="btn" href="https://wa.me/201155735674?text=السلام%20عليكم%20عايز%20احجز%20موعد%20في%20حلاقة%20محمد%20العالمي">احجز الآن على واتساب</a>
+</div>
+</header>
+
+<section id="services">
+<h2>الخدمات</h2>
+<div class="services">
+<div class="box">حلاقة شعر</div>
+<div class="box">تحديد دقن</div>
+<div class="box">تصفيف شعر</div>
+<div class="box">تنظيف بشرة</div>
+</div>
+</section>
+
+<section id="gallery">
+<h2>صور من الصالون</h2>
+<div class="gallery">
+<img src="images/salon1.jpg" alt="صالون 1">
+<img src="images/salon2.jpg" alt="صالون 2">
+<img src="images/salon3.jpg" alt="صالون 3">
+<img src="images/salon4.jpg" alt="صالون 4">
+</div>
+</section>
+
+<section id="reviews">
+<h2>آراء العملاء</h2>
+<div class="review-form">
+<input type="text" id="name" placeholder="اسمك">
+<textarea id="comment" placeholder="اكتب تعليقك هنا"></textarea>
+<button id="addComment" class="btn">أرسل التعليق</button>
+</div>
+<div id="commentsList"></div>
+</section>
+
+<section id="location">
+<h2>موقعنا</h2>
+<iframe
+src="https://maps.google.com/maps?q=shobra%20egypt&t=&z=13&ie=UTF8&iwloc=&output=embed"
+width="90%"
+height="400"
+style="border:0;"
+></iframe>
+</section>
+
+<a class="whatsapp" href="https://wa.me/201155735674">واتساب</a>
+<a class="btn-online" href="https://wa.me/201155735674">حجز أونلاين</a>
+
+<footer>
+<p>📍 شبرا مصر | 📞 01155735674</p>
+</footer>
+
+<div class="lightbox" id="lightbox">
+<img src="" alt="صورة كبيرة">
+</div>
+
+<script>
+// سلايدر تلقائي مع Fade + Zoom
+let slides = document.querySelectorAll(".slide");
+let current = 0;
+setInterval(()=>{
+slides[current].classList.remove("active");
+current = (current+1)%slides.length;
+slides[current].classList.add("active");
+},4000);
+
+// Scroll animations
+let sections = document.querySelectorAll("section");
+window.addEventListener("scroll",()=>{
+sections.forEach(sec=>{
+let top = sec.getBoundingClientRect().top;
+let height = window.innerHeight;
+if(top < height - 100){
+sec.classList.add("visible");
+}
+});
+});
+
+// Lightbox للصور
+let lightbox = document.getElementById("lightbox");
+let lightboxImg = lightbox.querySelector("img");
+document.querySelectorAll(".gallery img").forEach(img=>{
+img.addEventListener("click",()=>{
+lightbox.style.display="flex";
+lightboxImg.src=img.src;
+});
+});
+lightbox.addEventListener("click",()=>{lightbox.style.display="none";});
+
+// التعليقات
+let addCommentBtn = document.getElementById("addComment");
+let commentsList = document.getElementById("commentsList");
+addCommentBtn.addEventListener("click", ()=>{
+    let name = document.getElementById("name").value.trim();
+    let comment = document.getElementById("comment").value.trim();
+    if(name && comment){
+        let div = document.createElement("div");
+        div.classList.add("comment-box");
+        div.innerHTML = `<strong>${name}</strong><p>${comment}</p>`;
+        commentsList.prepend(div);
+        document.getElementById("name").value="";
+        document.getElementById("comment").value="";
+    } else {
+        alert("من فضلك اكتب اسمك وتعليقك");
+    }
+});
+</script>
+
+</body>
+</html>
